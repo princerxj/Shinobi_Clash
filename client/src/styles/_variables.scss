@@ -1,0 +1,42 @@
+// ── Colors ──────────────────────────────────────────────────────
+$naruto-primary:    #ff8c00;
+$naruto-secondary:  #ffdd00;
+$naruto-glow:       rgba(255, 140, 0, 0.6);
+$sasuke-primary:    #7b6fff;
+$sasuke-secondary:  #c0b8ff;
+$sasuke-glow:       rgba(100, 80, 255, 0.6);
+
+$bg-deep:           #050308;
+$bg-surface:        #0d0a14;
+$bg-card:           #13101e;
+
+$text-primary:      #f0eeff;
+$text-muted:        rgba(240, 238, 255, 0.4);
+$border-subtle:     rgba(255, 255, 255, 0.08);
+
+$danger:            #ff3a3a;
+$success:           #3affa0;
+
+// ── Typography ───────────────────────────────────────────────────
+$font-display: 'Cinzel Decorative', serif;
+$font-body:    'Rajdhani', sans-serif;
+$font-mono:    'Orbitron', monospace;
+
+// ── Spacing ──────────────────────────────────────────────────────
+$sp-1: 4px;
+$sp-2: 8px;
+$sp-3: 12px;
+$sp-4: 16px;
+$sp-5: 24px;
+$sp-6: 32px;
+$sp-7: 48px;
+$sp-8: 64px;
+
+// ── Easing ───────────────────────────────────────────────────────
+$ease-snap:   cubic-bezier(0.4, 0, 0.2, 1);
+$ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+// ── Breakpoints ──────────────────────────────────────────────────
+$bp-mobile:  480px;
+$bp-tablet:  768px;
+$bp-desktop: 1024px;

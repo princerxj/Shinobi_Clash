@@ -1,0 +1,124 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.page { display: flex; width: 100vw; height: 100vh; overflow: hidden; }
+
+.visual {
+  position: relative; width: 45%; background: $bg-deep; overflow: hidden;
+  @include flex-center;
+  @include responsive(tablet) { display: none; }
+  &::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba($naruto-primary, 0.06), rgba($sasuke-primary, 0.06));
+    pointer-events: none;
+  }
+}
+
+.particles { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+
+.logoWrap { position: relative; z-index: 2; @include flex-col; align-items: center; gap: $sp-3; }
+
+.logo {
+  font-family: $font-display; font-size: 3.2rem; font-weight: 900; text-align: center; line-height: 1.15;
+  background: linear-gradient(135deg, $naruto-primary, $naruto-secondary 40%, $sasuke-secondary 70%, $sasuke-primary);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  filter: drop-shadow(0 0 30px rgba($naruto-primary, 0.5));
+}
+
+.tagline {
+  font-family: $font-mono; font-size: 0.65rem; color: $text-muted;
+  letter-spacing: 0.35em; text-transform: uppercase;
+}
+
+.visualDivider {
+  position: absolute; right: 0; top: 0; bottom: 0; width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.08) 30%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0.08) 70%, transparent);
+}
+
+.formPanel { flex: 1; background: $bg-surface; @include flex-center; padding: $sp-5; overflow-y: auto; }
+
+.card {
+  @include glass; border-radius: 16px; padding: $sp-6 $sp-7;
+  width: 100%; max-width: 460px; @include flex-col; gap: $sp-4;
+}
+
+.title { font-family: $font-display; font-size: 1.5rem; color: $text-primary; letter-spacing: 0.05em; }
+
+.subtitle {
+  font-family: $font-mono; font-size: 0.62rem; color: $text-muted;
+  letter-spacing: 0.25em; text-transform: uppercase; margin-top: -$sp-2;
+}
+
+.serverError {
+  background: rgba($danger, 0.12); border: 1px solid rgba($danger, 0.3);
+  border-radius: 8px; padding: $sp-3 $sp-4; color: $danger; font-size: 0.82rem;
+}
+
+.avatarSection { @include flex-col; gap: $sp-2; }
+
+.avatarLabel {
+  font-family: $font-mono; font-size: 0.6rem; color: $text-muted;
+  letter-spacing: 0.2em; text-transform: uppercase;
+}
+
+.avatarRow { display: flex; gap: $sp-3; }
+
+.avatarOpt {
+  flex: 1; @include flex-col; align-items: center; gap: $sp-2;
+  padding: $sp-3 $sp-4; border-radius: 10px; border: 1.5px solid $border-subtle;
+  background: rgba(255,255,255,0.03); cursor: pointer;
+  transition: all 0.2s $ease-snap;
+  &:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); }
+}
+
+.avatarEmoji { font-size: 2rem; }
+.avatarName { font-family: $font-mono; font-size: 0.62rem; color: $text-muted; letter-spacing: 0.15em; }
+
+.selectedNaruto {
+  border-color: $naruto-primary !important;
+  background: rgba($naruto-primary, 0.1) !important;
+  box-shadow: 0 0 16px rgba($naruto-primary, 0.25);
+  .avatarName { color: $naruto-primary; }
+}
+
+.selectedSasuke {
+  border-color: $sasuke-primary !important;
+  background: rgba($sasuke-primary, 0.1) !important;
+  box-shadow: 0 0 16px rgba($sasuke-primary, 0.25);
+  .avatarName { color: $sasuke-primary; }
+}
+
+.form { @include flex-col; gap: $sp-4; }
+
+.twoCol { display: grid; grid-template-columns: 1fr 1fr; gap: $sp-3; }
+
+.field { @include flex-col; gap: $sp-2; }
+
+.label {
+  font-family: $font-mono; font-size: 0.6rem; color: $text-muted;
+  letter-spacing: 0.2em; text-transform: uppercase;
+}
+
+.input { @include input-base; }
+.inputError { border-color: $danger !important; box-shadow: 0 0 0 3px rgba($danger, 0.15) !important; }
+.error { color: $danger; font-size: 0.72rem; }
+
+.btn {
+  width: 100%; height: 50px; font-family: $font-mono; font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.22em; text-transform: uppercase; border: none; border-radius: 8px;
+  transition: box-shadow 0.2s, transform 0.15s, opacity 0.2s; margin-top: $sp-2;
+  &:disabled { opacity: 0.6; cursor: not-allowed; transform: none !important; }
+}
+
+.btnPrimary {
+  @include naruto-gradient; color: #000;
+  box-shadow: 0 0 20px rgba($naruto-primary, 0.35);
+  &:hover:not(:disabled) { box-shadow: 0 0 36px rgba($naruto-primary, 0.65); transform: translateY(-1px); }
+}
+
+.link { text-align: center; color: $text-muted; font-size: 0.8rem; }
+
+.linkAnchor {
+  color: $naruto-primary; font-weight: 600; transition: color 0.2s;
+  &:hover { color: $naruto-secondary; }
+}

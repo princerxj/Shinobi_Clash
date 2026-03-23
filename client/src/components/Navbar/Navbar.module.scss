@@ -1,0 +1,83 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  @include glass;
+  border-bottom: 1px solid $border-subtle;
+  padding: $sp-3 $sp-6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: $font-display;
+  font-size: 1rem;
+  color: $naruto-primary;
+  @include text-glow($naruto-primary);
+  letter-spacing: 0.1em;
+  transition: opacity 0.2s;
+
+  &:hover { opacity: 0.8; }
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: $sp-4;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  @include glass;
+  @include flex-center;
+  font-size: 1.1rem;
+  border: 1px solid $border-subtle;
+}
+
+.username {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  color: $text-primary;
+  letter-spacing: 0.1em;
+}
+
+.stats {
+  display: flex;
+  gap: $sp-2;
+}
+
+.statItem {
+  font-family: $font-mono;
+  font-size: 0.65rem;
+  color: $text-muted;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.statW { color: $success; font-weight: 700; }
+.statL { color: $danger;  font-weight: 700; }
+
+.logoutBtn {
+  font-family: $font-mono;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  @include glass;
+  border-radius: 6px;
+  padding: $sp-2 $sp-3;
+  color: $text-muted;
+  border: 1px solid $border-subtle;
+  transition: color 0.2s, border-color 0.2s;
+
+  &:hover {
+    color: $danger;
+    border-color: rgba($danger, 0.4);
+  }
+}

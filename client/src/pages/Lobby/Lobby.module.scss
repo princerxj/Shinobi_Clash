@@ -1,0 +1,203 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.page {
+  min-height: 100vh;
+  background: $bg-deep;
+  @include flex-col;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 320px 1fr 280px;
+  gap: $sp-5;
+  padding: $sp-5;
+  flex: 1;
+
+  @include responsive(desktop) { grid-template-columns: 1fr 1fr; }
+  @include responsive(tablet)  { grid-template-columns: 1fr; }
+}
+
+.leftCol { @include flex-col; gap: $sp-5; }
+
+.panel {
+  @include glass;
+  border-radius: 14px;
+  padding: $sp-5;
+  @include flex-col;
+  gap: $sp-4;
+}
+
+.panelHeader {
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.panelTitle {
+  font-family: $font-display;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: $text-primary;
+}
+
+.divider { height: 1px; background: $border-subtle; margin: 0; }
+
+.panelHint { font-size: 0.8rem; color: $text-muted; line-height: 1.5; }
+
+.createBtn {
+  width: 100%; height: 50px;
+  font-family: $font-mono; font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  @include naruto-gradient;
+  color: #000; border: none; border-radius: 8px;
+  box-shadow: 0 0 18px rgba($naruto-primary, 0.3);
+  transition: box-shadow 0.2s, transform 0.15s, opacity 0.2s;
+
+  &:hover:not(:disabled) {
+    box-shadow: 0 0 32px rgba($naruto-primary, 0.6);
+    transform: translateY(-1px);
+  }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+.codeBox {
+  @include flex-col; align-items: center; gap: $sp-3;
+  padding: $sp-4; background: rgba($naruto-primary, 0.05);
+  border: 1px dashed rgba($naruto-primary, 0.3); border-radius: 10px;
+}
+
+.codeLabel {
+  font-family: $font-mono; font-size: 0.55rem; color: $text-muted;
+  letter-spacing: 0.25em; text-transform: uppercase;
+}
+
+.codeDisplay {
+  font-family: $font-mono; font-size: 2.2rem; font-weight: 900;
+  letter-spacing: 0.45em; color: $naruto-primary;
+  @include text-glow($naruto-primary);
+}
+
+.copyBtn {
+  font-family: $font-mono; font-size: 0.62rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: $text-muted;
+  @include glass; border-radius: 6px; padding: $sp-2 $sp-3;
+  border: 1px solid $border-subtle; transition: color 0.2s, border-color 0.2s;
+  &:hover { color: $naruto-primary; border-color: rgba($naruto-primary, 0.4); }
+}
+
+.joinInput {
+  @include input-base;
+  text-align: center;
+  font-family: $font-mono;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+}
+
+.inputError { border-color: $danger !important; box-shadow: 0 0 0 3px rgba($danger, 0.15) !important; }
+.joinErr   { color: $danger; font-size: 0.75rem; text-align: center; }
+
+.joinBtn {
+  width: 100%; height: 46px;
+  font-family: $font-mono; font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  @include sasuke-gradient;
+  color: #fff; border: none; border-radius: 8px;
+  box-shadow: 0 0 18px rgba($sasuke-primary, 0.3);
+  transition: box-shadow 0.2s, transform 0.15s, opacity 0.2s;
+  &:hover:not(:disabled) { box-shadow: 0 0 30px rgba($sasuke-primary, 0.6); transform: translateY(-1px); }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+.refreshBtn {
+  font-family: $font-mono; font-size: 0.58rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: $text-muted;
+  @include glass; border-radius: 5px; padding: $sp-1 $sp-2;
+  border: 1px solid $border-subtle; transition: color 0.2s;
+  &:hover { color: $text-primary; }
+}
+
+.roomList {
+  @include flex-col; gap: $sp-3;
+  overflow-y: auto; max-height: 440px;
+  padding-right: $sp-1;
+}
+
+.roomCard {
+  @include glass;
+  border-radius: 10px; padding: $sp-4;
+  display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer;
+  transition: border-color 0.2s $ease-snap, transform 0.15s $ease-snap, background 0.2s;
+
+  &:hover {
+    border-color: rgba($naruto-primary, 0.35);
+    background: rgba($naruto-primary, 0.05);
+    transform: translateY(-2px);
+  }
+}
+
+.roomCode  { font-family: $font-mono; font-size: 1.1rem; font-weight: 700; color: $naruto-primary; letter-spacing: 0.2em; }
+.roomHost  { font-size: 0.78rem; color: $text-muted; margin-top: 3px; }
+
+.roomRight { @include flex-col; align-items: flex-end; gap: $sp-1; }
+
+.roomBadge {
+  font-family: $font-mono; font-size: 0.55rem; letter-spacing: 0.15em;
+  text-transform: uppercase; padding: 3px 10px; border-radius: 20px;
+}
+
+.badgeWaiting { color: #3affa0; border: 1px solid rgba(58,255,160,0.3); background: rgba(58,255,160,0.08); }
+.badgePlaying { color: $sasuke-primary; border: 1px solid rgba($sasuke-primary,0.3); background: rgba($sasuke-primary,0.08); }
+
+.roomJoinHint { font-size: 0.68rem; color: $text-muted; opacity: 0.6; }
+
+.emptyState {
+  @include flex-col; align-items: center; gap: $sp-2;
+  padding: $sp-7; color: $text-muted; font-size: 0.85rem; text-align: center;
+  opacity: 0.6;
+}
+
+// Profile
+.profileCard {
+  @include flex-col; align-items: center; gap: $sp-2;
+  padding: $sp-4; background: rgba(255,255,255,0.02); border-radius: 10px;
+}
+
+.profileAvatar {
+  width: 64px; height: 64px; border-radius: 50%;
+  @include glass; @include flex-center; font-size: 2rem;
+  border: 1px solid $border-subtle;
+}
+
+.profileName { font-family: $font-display; font-size: 0.9rem; color: $text-primary; }
+
+.profileTag {
+  font-family: $font-mono; font-size: 0.58rem; letter-spacing: 0.2em;
+  text-transform: uppercase; padding: 3px 12px; border-radius: 20px;
+}
+
+.tagNaruto { color: $naruto-primary; border: 1px solid rgba($naruto-primary,0.3); background: rgba($naruto-primary,0.08); }
+.tagSasuke { color: $sasuke-primary; border: 1px solid rgba($sasuke-primary,0.3); background: rgba($sasuke-primary,0.08); }
+
+.statsGrid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: $sp-3;
+}
+
+.statCard {
+  @include flex-col; align-items: center; gap: $sp-1;
+  padding: $sp-3; background: rgba(255,255,255,0.03); border-radius: 8px;
+  border: 1px solid $border-subtle;
+}
+
+.statValue { font-family: $font-mono; font-size: 1.4rem; font-weight: 900; color: $text-primary; }
+.statLabel { font-family: $font-mono; font-size: 0.55rem; color: $text-muted; letter-spacing: 0.15em; text-transform: uppercase; }
+
+.winRate {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: $sp-3 $sp-4; background: rgba($naruto-primary, 0.06);
+  border-radius: 8px; border: 1px solid rgba($naruto-primary, 0.15);
+}
+
+.winRateLabel { font-family: $font-mono; font-size: 0.6rem; color: $text-muted; letter-spacing: 0.15em; text-transform: uppercase; }
+.winRateValue { font-family: $font-mono; font-size: 1.2rem; font-weight: 900; color: $naruto-primary; }

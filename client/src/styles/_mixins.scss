@@ -1,0 +1,62 @@
+@use 'variables' as *;
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin glow($color, $spread: 20px) {
+  box-shadow: 0 0 $spread $color;
+}
+
+@mixin text-glow($color) {
+  text-shadow: 0 0 20px $color, 0 0 40px rgba($color, 0.4);
+}
+
+@mixin glass {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid $border-subtle;
+  backdrop-filter: blur(12px);
+}
+
+@mixin naruto-gradient {
+  background: linear-gradient(135deg, $naruto-primary, $naruto-secondary);
+}
+
+@mixin sasuke-gradient {
+  background: linear-gradient(135deg, #3a0ca3, $sasuke-secondary);
+}
+
+@mixin input-base {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid $border-subtle;
+  border-radius: 8px;
+  color: $text-primary;
+  font-family: $font-body;
+  font-size: 1rem;
+  padding: $sp-3 $sp-4;
+  outline: none;
+  transition: border-color 0.2s $ease-snap, box-shadow 0.2s $ease-snap;
+
+  &:focus {
+    border-color: $naruto-primary;
+    box-shadow: 0 0 0 3px rgba($naruto-primary, 0.15);
+  }
+
+  &::placeholder {
+    color: $text-muted;
+  }
+}
+
+@mixin responsive($bp) {
+  @if $bp == mobile  { @media (max-width: $bp-mobile)  { @content; } }
+  @if $bp == tablet  { @media (max-width: $bp-tablet)  { @content; } }
+  @if $bp == desktop { @media (max-width: $bp-desktop) { @content; } }
+}
